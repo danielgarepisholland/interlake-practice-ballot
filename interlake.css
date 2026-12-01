@@ -8,6 +8,14 @@
 @font-face { font-family: 'PTSans-Narrow'; font-weight: normal; font-style: normal; src: url('fonts/PTSansNarrow-Regular.ttf') format('truetype'); }
 @font-face { font-family: 'PTSans-Narrow-Bold'; font-weight: normal; font-style: normal; src: url('fonts/PTSansNarrow-Bold.ttf') format('truetype'); }
 @font-face { font-family: 'Signika-Bold'; font-weight: normal; font-style: normal; src: url('fonts/Signika-Bold.ttf') format('truetype'); }
+@font-face { font-family: 'Inconsolata'; font-weight: normal; font-style: normal; src: url('fonts/Inconsolata-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'Signika-Light'; font-weight: normal; font-style: normal; src: local('Signika-Light'), url('fonts/Signika-Light.ttf') format('truetype'); }
+@font-face { font-family: 'Raleway-SemiBold'; font-weight: 600; font-style: normal; src: local('Raleway-SemiBold'), url('fonts/Raleway-SemiBold.ttf') format('truetype'); }
+@font-face { font-family: 'Raleway-Medium'; font-weight: 500; font-style: normal; src: local('Raleway-Medium'), url('fonts/Raleway-Medium.ttf') format('truetype'); }
+@font-face { font-family: 'Raleway-Bold'; font-weight: normal; font-style: normal; src: local('Raleway-Bold'), url('fonts/Raleway-Bold.ttf') format('truetype'); }
+/* Icon rule from Tabroom's fonts.css, minus font-size so the cdnjs size classes apply. */
+.buttonwhite.fa,
+.fa { display: inline-block; font-family: FontAwesome !important; text-rendering: auto; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 #header { position: relative; }
 #headerarch { display: flex; justify-content: flex-end; min-height: 52px; }
 #headerarch #toprow { flex: 1; width: auto; min-width: 0; padding-left: 280px; text-align: right; }
@@ -19,7 +27,7 @@
 .practice-footer { padding: 16px; font-size: 12px; color: #ddd; text-align: center; }
 .practice-footer a { color: #fff; text-decoration: underline; }
 #lpwbox[hidden] { display: none; }
-.comment_box { box-sizing: border-box; padding: 8px; font: 14px/1.4 Helvetica, Arial, sans-serif; }
+.comment_box { box-sizing: border-box; padding: 8px; }
 .pre { white-space: pre-wrap; }
 .plain-button { background: none; border: 0; cursor: pointer; padding: 2px 6px; }
 table.worlds { width: 100%; }
@@ -31,8 +39,6 @@ table.worlds input { width: 62px; }
 .worlds-total { display: inline-block; min-width: 110px; text-align: center; font-size: 20px; }
 #footer.practice-footer { display: block; }
 #footer.practice-footer a { display: inline; padding: 0; margin: 0; border: 0; font-size: inherit; }
-body a.buttonwhite, body button.buttonwhite, body input, body select, body textarea, body th, #nav a { font-family: open_sans, Tahoma, Arial, sans-serif; }
-body .fa.buttonwhite, body button.fa { font-family: FontAwesome; }
 .winner-row { align-items: center; }
 .winner-row .choices { display: flex; justify-content: flex-end; align-items: center; gap: 16px; padding-right: 12px; }
 .winner-row .choices label { display: inline-flex; align-items: center; gap: 4px; width: auto; }

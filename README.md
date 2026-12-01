@@ -27,7 +27,7 @@ Made by Interlake Speech & Debate, November 2026.
 | `app.js` | `web/user/judge/{menu.mas, panels.mhtml, ballot.mhtml, ballot_save.mhtml, ballot_confirm.mhtml, wsdc_ballot.mhtml, wsdc_save.mhtml}`, `web/funclib/stopwatch.mas` | Rewritten from Perl/Mason and jQuery into browser JavaScript. Made-up tournament data. Fixed settings per event. No saving. World Schools omits ranks, POI points and low point wins, and checks for empty speakers and scores. |
 | `index.html` | `web/autohandler`, `web/lib/menu/menubar_index.mas` | Static page. Interlake header in place of the Tabroom logo. Unused menu items do nothing. |
 | `tabroom.css`, `reset.css` | `web/lib/css/` | Image paths made relative; references to images not included here removed. |
-| `fonts/` | `web/lib/css/fonts/` | Unchanged. Open Sans (Apache 2.0), PT Sans Narrow and Signika (SIL OFL), under their own licenses. |
+| `fonts/` | `web/lib/css/fonts/` | Unchanged. Open Sans (Apache 2.0), PT Sans Narrow, Signika, Raleway and Inconsolata (SIL OFL), under their own licenses. |
 | `interlake.css` | new | Header, footer and layout additions. |
 | `images/bg-repeat.png`, `images/lens-flair.png` | `web/lib/images/` | Unchanged. |
 | `images/icon-white.png`, `images/favicon.png` | not from Tabroom | Interlake Speech & Debate marks. The license above does not grant rights to use them as a trademark. |
