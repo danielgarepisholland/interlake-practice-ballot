@@ -16,6 +16,8 @@
 /* Icon rule from Tabroom's fonts.css, minus font-size so the cdnjs size classes apply. */
 .buttonwhite.fa,
 .fa { display: inline-block; font-family: FontAwesome !important; text-rendering: auto; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+/* Tabroom's sizes run large here, so wider screens are drawn at 85%. */
+@media only screen and (min-width: 701px) { html { zoom: 0.85; } }
 #header { position: relative; }
 #headerarch { display: flex; justify-content: flex-end; min-height: 52px; }
 #headerarch #toprow { flex: 1; width: auto; min-width: 0; padding-left: 280px; text-align: right; }
