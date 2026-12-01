@@ -103,3 +103,23 @@ body.guide-on { padding-right: 320px; }
   #small-screen h1 { font-size: 24px; line-height: 1.3; margin: 0 0 12px; padding: 0; text-transform: none; }
   #small-screen p { font-size: 17px; line-height: 1.55; margin: 0 0 10px; }
 }
+
+/* Single screens for the judge walkthrough (shot.js): one part of one page, with nothing around it. */
+html.shot, html.shot body { margin: 0; padding: 0; min-width: 0; min-height: 0; height: auto; overflow: hidden; background: #fff; }
+html.shot #overlay { display: block !important; zoom: 1; }
+html.shot #small-screen, html.shot #guide, html.shot #footer, html.shot .menubar, html.shot .sidenote, html.shot #content > .menu { display: none !important; }
+html.shot #wrapper { box-sizing: border-box; width: 100%; min-width: 0; min-height: 0; margin: 0; padding: 12px; }
+html.shot #content { width: 100%; min-width: 0; min-height: 0; margin: 0; padding: 0; }
+html.shot #content > .main { box-sizing: border-box; width: 100% !important; min-width: 0; min-height: 0; float: none !important; margin: 0; padding: 0; }
+html.shot-email #wrapper, html.shot-email #logo, html.shot-email .top-search { display: none !important; }
+html.shot-email #header { width: 100%; min-width: 0; height: auto; margin: 0; padding: 10px 0; background: #163a4e; }
+html.shot-email #headerarch { min-height: 0; }
+html.shot-email #headerarch #toprow { padding: 4px 16px; }
+html.shot:not(.shot-email) #header { display: none; }
+html.shot-start #content > .main > h4, html.shot-start #content > .main > p { display: none; }
+html.shot-start .current_ballots > span { width: 100%; }
+html.shot-ballot .feedback-area, html.shot-ballot .topics { display: none !important; }
+html.shot-comments .ballotmain > :not(form), html.shot-comments .ballotmain form > :not(.feedback-area) { display: none !important; }
+html.shot-topics .ballotmain > :not(.topics) { display: none !important; }
+html.shot .screens { min-height: 0 !important; height: auto !important; padding-bottom: 12px; }
+html.shot-topics .topics p:nth-of-type(n+3) { display: none; }

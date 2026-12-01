@@ -10,6 +10,8 @@
 "use strict";
 
 (() => {
+  // Single screens shown inside the walkthrough have no guide.
+  if (new URLSearchParams(location.search).has("shot")) return;
   const panel = document.getElementById("guide");
   let open = true;
   let shown = ""; // the step on screen, so the page only scrolls when it changes
@@ -33,7 +35,7 @@
     home: {
       id: "home",
       title: "Press START ROUND",
-      text: ["This is Current Ballots & Panels. Check it for every round, even if you got no message.", "START ROUND tells the coaches and tournament staff you are on your way."],
+      text: ["This is Current Ballots & Panels. Check it for every round, even if you got no message.", "START ROUND tells the coaches and tournament staff you are on your way.", "Check the names first. If an Interlake student is listed, do not start. Tell your coach."],
       target: ".current_ballots a.buttonwhite",
     },
   };
@@ -71,7 +73,7 @@
       const keys = e.teams.flatMap((t, i) => t.speakers.map((_, j) => [`p${i}_${j}`]));
       steps.push(
         info("rules", "Read the points rules", ["Every tournament sets its own point range and steps. They are printed here, so follow them."], ".points-rules"),
-        task("points", "Give speaker points", ["Score each speaker. 28 is average, 29 is pretty good and 30 is exceptional.", "Below 27 is for rude or harmful behavior. No two speakers get the same score."], "input.totals",
+        task("points", "Give speaker points", ["Score each speaker. 28 is average, 29 is good and 30 is exceptional.", "Usually give no lower than 27. Go below 26 only if a team struggled to finish its speeches or was rude. No two speakers get the same score."], "input.totals",
           filled(v, keys, e.min, e.max)),
         task("winner", "Choose the winner", ["Pick the team that convinced you, then check that the side matches. There are no ties."], ".winner-row",
           Boolean(v.winner && v.winnerSide !== undefined && v[`side${v.winner}`] === v.winnerSide)),
