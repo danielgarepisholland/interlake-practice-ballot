@@ -1,0 +1,38 @@
+/* Interlake Practice Ballot: additions by Interlake Speech & Debate, November 2026.
+   Released with the rest of this folder under the Reciprocal Public License 1.5. */
+/* Fonts declared as in Tabroom's web/lib/css/fonts/fonts.css. */
+@font-face { font-family: 'open_sans'; font-weight: 400; font-style: normal; src: url('fonts/opensans-regular-webfont.woff') format('woff'); }
+@font-face { font-family: 'open_sans'; font-weight: 600; font-style: normal; src: url('fonts/opensans-semibold-webfont.woff') format('woff'); }
+@font-face { font-family: 'open_sans'; font-weight: 700; font-style: normal; src: url('fonts/opensans-bold-webfont.woff') format('woff'); }
+@font-face { font-family: 'open_sans'; font-weight: 400; font-style: italic; src: url('fonts/opensans-italic-webfont.woff') format('woff'); }
+@font-face { font-family: 'PTSans-Narrow'; font-weight: normal; font-style: normal; src: url('fonts/PTSansNarrow-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'PTSans-Narrow-Bold'; font-weight: normal; font-style: normal; src: url('fonts/PTSansNarrow-Bold.ttf') format('truetype'); }
+@font-face { font-family: 'Signika-Bold'; font-weight: normal; font-style: normal; src: url('fonts/Signika-Bold.ttf') format('truetype'); }
+#header { position: relative; }
+#headerarch { display: flex; justify-content: flex-end; min-height: 52px; }
+#headerarch #toprow { flex: 1; width: auto; min-width: 0; padding-left: 280px; text-align: right; }
+.menubar { display: flex; justify-content: flex-end; }
+#logo.practice-logo { position: absolute; left: 21px; top: 13px; z-index: 2; width: auto; max-height: none; padding: 0; }
+#logo.practice-logo a { display: flex; align-items: center; gap: 12px; color: #fff; font: 700 17px/1.15 "Public Sans", sans-serif; letter-spacing: 0.05em; text-transform: uppercase; text-align: left; text-decoration: none; }
+#logo.practice-logo img { width: 56px; height: 56px; }
+#logo.practice-logo small { display: block; margin-top: 5px; font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; color: #f4c84a; }
+.practice-footer { padding: 16px; font-size: 12px; color: #ddd; text-align: center; }
+.practice-footer a { color: #fff; text-decoration: underline; }
+#lpwbox[hidden] { display: none; }
+.comment_box { box-sizing: border-box; padding: 8px; font: 14px/1.4 Helvetica, Arial, sans-serif; }
+.pre { white-space: pre-wrap; }
+.plain-button { background: none; border: 0; cursor: pointer; padding: 2px 6px; }
+table.worlds { width: 100%; }
+table.worlds .point { font-weight: 400; font-size: 11px; }
+table.worlds select { max-width: 150px; }
+table.worlds input { width: 62px; }
+#sortable input[type="number"] { width: 62px; }
+#sortable input[type="text"] { width: 100%; box-sizing: border-box; }
+.worlds-total { display: inline-block; min-width: 110px; text-align: center; font-size: 20px; }
+#footer.practice-footer { display: block; }
+#footer.practice-footer a { display: inline; padding: 0; margin: 0; border: 0; font-size: inherit; }
+body a.buttonwhite, body button.buttonwhite, body input, body select, body textarea, body th, #nav a { font-family: open_sans, Tahoma, Arial, sans-serif; }
+body .fa.buttonwhite, body button.fa { font-family: FontAwesome; }
+.winner-row { align-items: center; }
+.winner-row .choices { display: flex; justify-content: flex-end; align-items: center; gap: 16px; padding-right: 12px; }
+.winner-row .choices label { display: inline-flex; align-items: center; gap: 4px; width: auto; }
