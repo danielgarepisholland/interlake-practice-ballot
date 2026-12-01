@@ -11,6 +11,9 @@
 
 (() => {
   const panel = document.getElementById("guide");
+  const wrapper = document.getElementById("wrapper");
+  const wide = window.matchMedia("(min-width: 1000px)");
+  let anchor = null;
   let open = true;
   let shown = ""; // the step on screen, so the page only scrolls when it changes
 
@@ -19,7 +22,7 @@
   const homeStep = {
     id: "home",
     title: "Start your round",
-    text: ["When your pairing appears on Tabroom, press START ROUND. This tells the coaches and tournament staff you are on your way."],
+    text: ["When your pairing appears on Tabroom, press START ROUND. This tells the coaches and tournament staff you are on your way.", "This guide is only for practice. You will not see it at a tournament."],
     target: ".current_ballots a.buttonwhite",
   };
 
@@ -105,16 +108,21 @@
   function update() {
     document.querySelectorAll(".guide-target").forEach((el) => el.classList.remove("guide-target"));
     document.body.classList.toggle("guide-on", open);
+    // On ballot screens the guide takes the sidebar's column; the home screen keeps its menu.
+    document.body.classList.toggle("guide-side", open && Boolean(current()));
     if (!open) {
+      panel.removeAttribute("style");
       panel.innerHTML = '<button type="button" class="guide-show" data-guide="show">Show guide</button>';
       return;
     }
     const { key, steps, index, step: override } = pick();
     const step = override ?? steps[index];
     const count = key ? `Step ${index + 1} of ${steps.length}` : "Practice round";
+    const bars = key ? `<div class="guide-bars" aria-hidden="true">${steps.map((_, i) => `<i class="${i < index ? "done" : i === index ? "now" : ""}"></i>`).join("")}</div>` : "";
     panel.innerHTML = `
       <div class="guide-card" aria-live="polite">
         <div class="guide-top"><span>${count}</span><button type="button" data-guide="hide">Hide guide</button></div>
+        ${bars}
         <h2>${step.title}</h2>
         ${step.text.map((line) => `<p>${line}</p>`).join("")}
         <div class="guide-buttons">
@@ -125,14 +133,44 @@
       </div>`;
     const targets = step.target ? document.querySelectorAll(step.target) : [];
     targets.forEach((el) => el.classList.add("guide-target"));
+    // Stay level with the next box still to be filled, so the guide moves down the ballot with the judge.
+    anchor = [...targets].find((el) => el.value === "") ?? targets[0] ?? null;
+    place();
     const id = `${key}:${step.id}`;
     if (id !== shown) {
       shown = id;
-      const first = targets[0];
-      if (first) {
-        const box = first.getBoundingClientRect();
-        if (box.top < 0 || box.bottom > window.innerHeight * 0.65) first.scrollIntoView({ block: "center", behavior: "smooth" });
+      if (anchor) {
+        const box = anchor.getBoundingClientRect();
+        if (box.top < 0 || box.bottom > window.innerHeight * 0.65) anchor.scrollIntoView({ block: "center", behavior: "smooth" });
       }
+    }
+  }
+
+  // Distance of an element from the top or left of the page wrapper, in layout pixels.
+  function offset(el, side) {
+    let total = 0;
+    for (let node = el; node && node !== wrapper; node = node.offsetParent) total += node[side];
+    return total;
+  }
+
+  function place() {
+    panel.removeAttribute("style");
+    panel.classList.remove("beside");
+    if (!open || !wide.matches) return; // narrow screens dock along the bottom
+    const content = document.getElementById("content");
+    const home = !current();
+    const target = home ? anchor?.closest(".bluebordertop") : anchor;
+    let top = target ? offset(target, "offsetTop") : offset(content, "offsetTop") + 16;
+    if (target) top -= home ? 0 : 24;
+    const lowest = content.offsetTop + content.offsetHeight - panel.offsetHeight - 8;
+    const placed = Math.max(content.offsetTop + 8, Math.min(top, lowest));
+    panel.style.top = `${placed}px`;
+    if (home && target) panel.style.left = `${offset(target, "offsetLeft") + target.offsetWidth + 22}px`;
+    else panel.style.right = "10px";
+    if (target) {
+      panel.classList.add("beside");
+      const middle = offset(anchor, "offsetTop") + anchor.offsetHeight / 2 - placed;
+      panel.style.setProperty("--arrow", `${Math.max(18, Math.min(middle, panel.offsetHeight - 18))}px`);
     }
   }
 
@@ -176,5 +214,7 @@
     update();
   });
   document.addEventListener("ballot:render", update);
+  window.addEventListener("resize", place);
+  document.fonts.ready.then(place);
   update();
 })();

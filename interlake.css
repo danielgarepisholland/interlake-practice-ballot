@@ -45,39 +45,42 @@ table.worlds input { width: 62px; }
 .winner-row .choices { display: flex; justify-content: flex-end; align-items: center; gap: 16px; padding-right: 12px; }
 .winner-row .choices label { display: inline-flex; align-items: center; gap: 4px; width: auto; }
 
-/* The side guide. */
-.guide-target { outline: 3px solid #f4a900 !important; outline-offset: 2px; box-shadow: 0 0 0 7px rgba(244, 200, 74, 0.45) !important; }
+/* The side guide: plain, and unlike the ballot so it reads as separate. */
+.guide-target { outline: 3px solid #e8710a !important; outline-offset: 2px; box-shadow: 0 0 0 7px rgba(232, 113, 10, 0.28) !important; }
 @media (prefers-reduced-motion: no-preference) { .guide-target { animation: guide-pulse 1.6s ease-in-out infinite; } }
-@keyframes guide-pulse { 50% { box-shadow: 0 0 0 3px rgba(244, 200, 74, 0.2); } }
-#guide { position: fixed; z-index: 1000; right: 16px; bottom: 16px; font-family: open_sans, Tahoma, Arial, sans-serif; }
-.guide-on .ballotmenu { display: none !important; }
-.guide-on .ballotmain { width: 100% !important; float: none !important; }
-.guide-card { box-sizing: border-box; background: #fff; color: #182b3e; border: 1px solid #c3d1d5; border-top: 6px solid #f4c84a; border-radius: 8px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28); padding: 14px 18px 18px; }
-#guide .guide-card h2 { font-family: PTSans-Narrow-Bold, sans-serif; font-size: 26px; line-height: 1.15; margin: 10px 0 8px; padding: 0; color: #182b3e; }
-#guide .guide-card p { font-size: 15px; line-height: 1.5; margin: 0 0 10px; padding: 0; }
-.guide-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; color: #566; }
-.guide-top button { white-space: nowrap; background: none; border: 0; padding: 4px; color: #016f94; font: 600 13px open_sans, sans-serif; cursor: pointer; text-decoration: underline; }
+@keyframes guide-pulse { 50% { box-shadow: 0 0 0 3px rgba(232, 113, 10, 0.12); } }
+#wrapper { position: relative; }
+#guide { position: fixed; z-index: 1000; right: 16px; bottom: 16px; font-family: "Public Sans", sans-serif; text-align: left; }
+.guide-card { box-sizing: border-box; background: #fff; color: #182b3e; border: 2px solid #182b3e; border-radius: 8px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28); padding: 12px 16px 16px; }
+.guide-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 13px; font-weight: 600; color: #5b6673; }
+.guide-bars { display: flex; gap: 4px; }
+.guide-bars i { flex: 1; height: 6px; border-radius: 3px; background: #d9e2ec; }
+.guide-bars i.done { background: #5798ca; }
+.guide-bars i.now { background: #182b3e; }
+#guide h2 { font-family: "Public Sans", sans-serif; font-size: 20px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; text-transform: none; margin: 12px 0 8px; padding: 0; color: #182b3e; }
+#guide p { font-family: "Public Sans", sans-serif; font-size: 15px; line-height: 1.5; margin: 0 0 10px; padding: 0; }
 .guide-buttons { display: flex; justify-content: flex-end; gap: 8px; }
-.guide-buttons button, .guide-show { font: 600 14px open_sans, sans-serif; padding: 8px 18px; border-radius: 6px; border: 1px solid #182b3e; background: #fff; color: #182b3e; cursor: pointer; }
-.guide-buttons button.primary, .guide-show { background: #182b3e; color: #fff; }
-.guide-show { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3); }
-/* Wide screens: the guide sits beside the ballot. */
-@media only screen and (min-width: 1150px) {
-  .guide-on #overlay { box-sizing: border-box; padding-right: 350px; }
-  .guide-on #guide { top: 118px; bottom: auto; width: 318px; }
-  .guide-on #wrapper, .guide-on #header { width: 95%; }
+/* Tabroom draws bare buttons as 20px squares; the guide's buttons size to their text. */
+#guide button { width: auto; height: auto; line-height: 1.3; font-family: "Public Sans", sans-serif; font-weight: 600; cursor: pointer; }
+#guide .guide-top button { border: 0; padding: 2px; background: none; color: #182b3e; font-size: 13px; text-decoration: underline; white-space: nowrap; }
+#guide .guide-buttons button { font-size: 14px; padding: 8px 18px; border: 1px solid #182b3e; border-radius: 6px; color: #182b3e; background: #fff; }
+#guide .guide-buttons button.primary, #guide button.guide-show { color: #fff; background: #182b3e; border: 1px solid #fbfbfb; border-radius: 6px; font-size: 14px; padding: 9px 18px; }
+#guide button.guide-show { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3); }
+#guide button:focus-visible { outline: 3px solid #5798ca; outline-offset: 2px; }
+/* Wide screens: the guide sits beside the highlighted part and moves with it. */
+@media only screen and (min-width: 1000px) {
+  .guide-on #guide { position: absolute; bottom: auto; width: 300px; transition: top 0.25s ease; }
+  #guide.beside::before { content: ""; position: absolute; top: calc(var(--arrow, 40px) - 11px); left: -12px; border: 11px solid transparent; border-left: 0; border-right: 12px solid #182b3e; }
+  .guide-side #content > .menu { display: none !important; }
+  .guide-side #content > .main { box-sizing: border-box; width: calc(100% - 330px) !important; float: none !important; }
+  .guide-side #content { min-height: 640px; }
 }
+@media (prefers-reduced-motion: reduce) { #guide { transition: none !important; } }
 /* Narrow screens: the guide docks along the bottom. */
-@media only screen and (max-width: 1149px) {
+@media only screen and (max-width: 999px) {
   .guide-on #guide { left: 12px; right: 12px; bottom: 12px; }
   .guide-on .guide-card { max-height: 42vh; overflow: auto; }
   .guide-on #overlay { padding-bottom: 45vh; }
 }
-/* Tabroom draws bare buttons as 20px squares; the guide's buttons size to their text. */
-#guide button { width: auto; height: auto; line-height: 1.3; }
-#guide .guide-top button { border: 0; color: #016f94; background: none; }
-#guide .guide-buttons button { border: 1px solid #182b3e; border-radius: 6px; color: #182b3e; background: #fff; }
-#guide .guide-buttons button.primary, #guide button.guide-show { border: 1px solid #182b3e; border-radius: 6px; color: #fff; background: #182b3e; }
-#guide button:focus-visible { outline: 3px solid #f4a900; outline-offset: 2px; }
 @media only screen and (max-width: 700px) { .winner-row, .winner-row .choices { flex-wrap: wrap; justify-content: flex-start; } .winner-row .choices { flex-basis: 100%; padding-left: 12px; } }
 @media only screen and (max-width: 700px) { .winner-row > span { flex: 0 0 auto; width: auto; padding-left: 8px; } }
