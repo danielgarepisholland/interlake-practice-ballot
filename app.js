@@ -145,14 +145,14 @@ function feedback(key) {
         .map(([v, label]) => `<li class="commentzing${v === current ? " selected" : ""}"><a href="javascript:void(0)" data-tab="${esc(v)}">${esc(label)}</a></li>`)
         .join("")}</ul>`;
   const label = entries.find(([v]) => v === current)?.[1];
-  return `
+  return `<div class="full feedback-area">
   <div class="full padtopmore"><h5 class="nospace">Feedback</h5></div>
   <p class="full semibold graytext">You can write &amp; edit feedback until the end of the tournament. Please submit your ranks, scores and/or decision before writing or giving extensive feedback. After you fill out ranks, you can look under the Past tab of your judging home screen to see past results &amp; edit feedback.</p>
   ${chooser}
   <div class="commentary full">
     <p class="semibold ${current === "rfd" ? "greentext" : "bluetext"} full">${current === "rfd" ? "These comments go to all participants in the round." : `These comments go only to ${esc(label)} &amp; coaches`}</p>
     <textarea class="comment_box full" rows="8" aria-label="Comments" data-comment="${esc(current)}">${esc(s.comments[current])}</textarea>
-  </div>`;
+  </div></div>`;
 }
 
 function stopwatch(id, title) {
@@ -233,7 +233,7 @@ function home() {
 
 function pointsRules(e) {
   const rules = [e.step === 1 ? "Whole points only." : "", "No ties.", e.type === "speech" ? "Ranks and points must agree." : "", e.step !== 1 ? `Steps of ${e.step}.` : ""];
-  return `<div class="padvert centeralign ltbordertop"><div class="full nospace italic semibold centeralign">
+  return `<div class="padvert centeralign ltbordertop points-rules"><div class="full nospace italic semibold centeralign">
     <span class="semibold redtext inline biggish">Points Rules:</span> <span class="inline nospace bluetext semibold">Range:</span> ${e.min}-${e.max}. ${rules.filter(Boolean).join(" ")}
   </div></div>`;
 }
@@ -510,6 +510,7 @@ function render() {
   const s = key && stateOf(key);
   app.innerHTML = !key ? home() : s.stage === "confirm" ? confirmScreen(key) : s.stage === "done" ? confirmedScreen(key) : ballot(key);
   tick();
+  document.dispatchEvent(new Event("ballot:render"));
 }
 
 // Redraw the ballot without losing the reader's place or focus.

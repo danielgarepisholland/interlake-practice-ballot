@@ -29,6 +29,7 @@ Made by Interlake Speech & Debate, November 2026.
 | `tabroom.css`, `reset.css` | `web/lib/css/` | Image paths made relative; references to images not included here removed. |
 | `fonts/` | `web/lib/css/fonts/` | Unchanged. Open Sans (Apache 2.0), PT Sans Narrow, Signika, Raleway and Inconsolata (SIL OFL), under their own licenses. |
 | `interlake.css` | new | Header, footer and layout additions. Screens wider than 700px are drawn at 85% size. |
+| `guide.js` | new | Side guide that highlights each part of the ballot and explains it. While it is open, the ballot sidebar is hidden. |
 | `images/bg-repeat.png`, `images/lens-flair.png` | `web/lib/images/` | Unchanged. |
 | `images/icon-white.png`, `images/favicon.png` | not from Tabroom | Interlake Speech & Debate marks. The license above does not grant rights to use them as a trademark. |
 
