@@ -19,11 +19,26 @@
 
   const filled = (v, keys, min, max) => keys.every(([key, lo = min, hi = max]) => num(v[key]) >= lo && num(v[key]) <= hi);
 
-  const homeStep = {
-    id: "home",
-    title: "Start your round",
-    text: ["When your pairing appears on Tabroom, press START ROUND. This tells the coaches and tournament staff you are on your way.", "This guide is only for practice. You will not see it at a tournament."],
-    target: ".current_ballots a.buttonwhite",
+  // The screens before the ballot, by address.
+  const arrival = {
+    front: {
+      id: "email", count: "Step 1: find your ballot",
+      title: "Click your email",
+      text: ["Your email in the top right opens Current Ballots & Panels, where every ballot appears.", "Do not go by the envelope. Messages can miss a pairing.", "This guide is only for practice. You will not see it at a tournament."],
+      target: "#tabroom_email",
+    },
+    messages: {
+      id: "messages", count: "Step 1: find your ballot",
+      title: "This is Messages",
+      text: ["It is useful for reading past messages, but it is not the final word on pairings.", "Sometimes Tabroom sends no message for a round, and judges who wait for one miss their ballot.", "Click your email instead."],
+      target: "#tabroom_email",
+    },
+    home: {
+      id: "home", count: "Step 2: start your round",
+      title: "Press START ROUND",
+      text: ["This is Current Ballots & Panels. Check it for every round, even if you got no message.", "START ROUND tells the coaches and tournament staff you are on your way."],
+      target: ".current_ballots a.buttonwhite",
+    },
   };
 
   function ballotSteps(key) {
@@ -83,14 +98,17 @@
       info("feedback", "Add comments", ["Say what worked and what to improve. Comments under Reason go to everyone. A team or speaker tab goes only to them.", "You can write these after you submit, so do not hold up the next round."], ".feedback-area"),
       task("submit", "Submit your ballot", ["Press Submit Ballot. If something is wrong, Tabroom will tell you what to fix."], 'input[type="submit"]', false),
       { id: "confirm", title: "Check, then confirm", text: ["Read your decision carefully. Press NO to change it, or YES to send it.", "You cannot change scores after you confirm."], target: "[data-action]", done: s.stage === "done" },
-      { id: "done", title: "You are done", text: ["Your ballot is in. At a tournament, check Tabroom for your next round.", "Close this tab to go back to the walkthrough."], target: null, done: false, again: true },
+      { id: "done", title: "You are done", text: ["Your ballot is in. For your next round, click your email and check Current Ballots & Panels.", "Close this tab to go back to the walkthrough."], target: null, done: false, again: true },
     );
     return steps;
   }
 
   function pick() {
     const key = current();
-    if (!key) return { key, steps: [homeStep], index: 0 };
+    if (!key) {
+      const screen = { "#home": "home", "#messages": "messages" }[location.hash] ?? "front";
+      return { key, steps: [arrival[screen]], index: 0 };
+    }
     const s = stateOf(key);
     s.guide ??= { ack: {}, view: null };
     const steps = ballotSteps(key);
@@ -117,12 +135,10 @@
     }
     const { key, steps, index, step: override } = pick();
     const step = override ?? steps[index];
-    const count = key ? `Step ${index + 1} of ${steps.length}` : "Practice round";
-    const bars = key ? `<div class="guide-bars" aria-hidden="true">${steps.map((_, i) => `<i class="${i < index ? "done" : i === index ? "now" : ""}"></i>`).join("")}</div>` : "";
+    const count = key ? `Step ${index + 1} of ${steps.length}` : step.count;
     panel.innerHTML = `
       <div class="guide-card" aria-live="polite">
         <div class="guide-top"><span>${count}</span><button type="button" data-guide="hide">Hide guide</button></div>
-        ${bars}
         <h2>${step.title}</h2>
         ${step.text.map((line) => `<p>${line}</p>`).join("")}
         <div class="guide-buttons">
@@ -155,23 +171,20 @@
 
   function place() {
     panel.removeAttribute("style");
-    panel.classList.remove("beside");
     if (!open || !wide.matches) return; // narrow screens dock along the bottom
     const content = document.getElementById("content");
-    const home = !current();
-    const target = home ? anchor?.closest(".bluebordertop") : anchor;
-    let top = target ? offset(target, "offsetTop") : offset(content, "offsetTop") + 16;
-    if (target) top -= home ? 0 : 24;
+    const inContent = anchor && content.contains(anchor);
+    const card = location.hash === "#home" ? anchor?.closest(".bluebordertop") : null;
+    const target = card ?? (inContent ? anchor : null);
+    // With nothing to sit beside, go under whatever the sidebar already holds.
+    const side = content.querySelector(":scope > .menu .sidenote:last-child");
+    const free = side?.offsetHeight ? offset(side, "offsetTop") + side.offsetHeight + 12 : content.offsetTop + 12;
+    let top = target ? offset(target, "offsetTop") - (card ? 0 : 24) : free;
     const lowest = content.offsetTop + content.offsetHeight - panel.offsetHeight - 8;
-    const placed = Math.max(content.offsetTop + 8, Math.min(top, lowest));
-    panel.style.top = `${placed}px`;
-    if (home && target) panel.style.left = `${offset(target, "offsetLeft") + target.offsetWidth + 22}px`;
+    top = Math.max(content.offsetTop + 8, Math.min(top, lowest));
+    panel.style.top = `${top}px`;
+    if (card) panel.style.left = `${offset(card, "offsetLeft") + card.offsetWidth + 22}px`;
     else panel.style.right = "10px";
-    if (target) {
-      panel.classList.add("beside");
-      const middle = offset(anchor, "offsetTop") + anchor.offsetHeight / 2 - placed;
-      panel.style.setProperty("--arrow", `${Math.max(18, Math.min(middle, panel.offsetHeight - 18))}px`);
-    }
   }
 
   panel.addEventListener("click", (evt) => {

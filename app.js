@@ -229,6 +229,49 @@ function home() {
   );
 }
 
+/* ---------- the page a judge lands on, and their messages ---------- */
+
+// Made-up tournaments, laid out like Tabroom's front page.
+const UPCOMING = [
+  ["Today", "Practice Invitational", "Bellevue", "WA", "person", ""],
+  ["12/5", "Cedar Capstone Tournament", "Online", "PST", "online", "12/3 12:00 PM PST"],
+  ["12/4 - 12/6", "Maple Winter Classic", "Maple Valley", "WA", "person", ""],
+  ["12/4 - 12/5", "Sample Novice Championship", "Tacoma", "WA", "person", "12/2 5:00 PM PST"],
+  ["12/11 - 12/12", "Evergreen Speech and Debate Swing", "Online", "PST", "online", "12/9 11:55 PM PST"],
+  ["12/12", "Lakeside Practice Open", "Seattle", "WA", "person", ""],
+  ["12/12 - 12/13", "Rainier Holiday Invitational", "Spokane", "WA", "person", ""],
+  ["12/18 - 12/19", "Sound Online Qualifier", "Online", "PST", "online", ""],
+];
+
+function front() {
+  const sortable = (label) => `<th>${label} <span class="fa fa-sort sort-mark"></span></th>`;
+  return layout(
+    `<div class="flexrow front-title"><h4>Upcoming Tournaments</h4>
+      <span aria-hidden="true"><a class="buttonwhite redtext fa fa-print"></a> <a class="buttonwhite bluetext fa fa-file-excel-o"></a></span></div>
+    <table class="front-table"><thead><tr class="yellowrow smallish">${["Dates", "Tournament", "City", "LO/TZ", "Mode", "Registration", "Judge Signup"].map(sortable).join("")}</tr></thead><tbody>
+      ${UPCOMING.map(([dates, name, city, zone, mode, due], i) => `<tr class="${i % 2 ? "even" : "odd"}">
+        <td class="centeralign nowrap">${dates}</td><td>${name}</td><td>${city}</td><td class="centeralign">${zone}</td>
+        <td class="centeralign"><span class="fa ${mode === "online" ? "fa-laptop" : "fa-user bluetext"}" title="${mode === "online" ? "Online" : "In person"}"></span></td>
+        <td class="centeralign">${due ? `<b>Due</b> ${due}` : '<span class="redtext semibold">Closed</span>'}</td><td></td></tr>`).join("")}
+    </tbody></table>`,
+    `<div class="sidenote">
+      <a class="blue full centeralign semibold">NSDA Districts Calendar</a>
+      ${["Circuit", "School Year Ending", "States/Provinces", "Countries"].map((label) => `<h4>${label}</h4><select class="front-filter" aria-label="${label}" disabled><option></option></select>`).join("")}
+    </div>`,
+  );
+}
+
+function messages() {
+  return layout(
+    `<h4>Messages</h4>
+    <table><thead><tr class="yellowrow smallish centeralign"><th>Subject</th><th>From</th><th>Sent</th></tr></thead><tbody>
+      <tr class="odd"><td class="padleft">Judge lounge is open</td><td class="centeralign">Practice Invitational</td><td class="centeralign">8:05</td></tr>
+      <tr class="even"><td class="padleft">Welcome, judges</td><td class="centeralign">Practice Invitational</td><td class="centeralign">Yesterday</td></tr>
+    </tbody></table>`,
+    "",
+  );
+}
+
 /* ---------- speech and debate ballots ---------- */
 
 function pointsRules(e) {
@@ -508,7 +551,7 @@ const current = () => {
 function render() {
   const key = current();
   const s = key && stateOf(key);
-  app.innerHTML = !key ? home() : s.stage === "confirm" ? confirmScreen(key) : s.stage === "done" ? confirmedScreen(key) : ballot(key);
+  app.innerHTML = !key ? ({ "#home": home, "#messages": messages }[location.hash] ?? front)() : s.stage === "confirm" ? confirmScreen(key) : s.stage === "done" ? confirmedScreen(key) : ballot(key);
   tick();
   document.dispatchEvent(new Event("ballot:render"));
 }
