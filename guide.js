@@ -1,19 +1,16 @@
 /*
- * Interlake Practice Ballot: the side guide. It highlights the part of the
- * ballot a judge needs next and explains it. Written by Interlake Speech &
+ * Interlake Practice Ballot: the sidebar guide. It lists the steps, explains the
+ * current one and marks the matching part of the page with the step number. Written by Interlake Speech &
  * Debate, November 2026, and released with the rest of this folder under the
  * Reciprocal Public License 1.5; see COPYING.
  *
- * Uses EVENTS, POSITIONS, SUBCATS, stateOf, current, num, weight, isLowPoint,
- * render and states from app.js.
+ * Uses EVENTS, POSITIONS, SUBCATS, stateOf, current, chosen, num, weight,
+ * isLowPoint, render and states from app.js.
  */
 "use strict";
 
 (() => {
   const panel = document.getElementById("guide");
-  const wrapper = document.getElementById("wrapper");
-  const wide = window.matchMedia("(min-width: 1000px)");
-  let anchor = null;
   let open = true;
   let shown = ""; // the step on screen, so the page only scrolls when it changes
 
@@ -22,19 +19,19 @@
   // The screens before the ballot, by address.
   const arrival = {
     front: {
-      id: "email", count: "Step 1: find your ballot",
+      id: "email",
       title: "Click your email",
-      text: ["Your email in the top right opens Current Ballots & Panels, where every ballot appears.", "Do not go by the envelope. Messages can miss a pairing.", "This guide is only for practice. You will not see it at a tournament."],
+      text: ["Your email in the top right opens Current Ballots & Panels, where every ballot appears.", "Do not go by the envelope. Messages can miss a pairing."],
       target: "#tabroom_email",
     },
     messages: {
-      id: "messages", count: "Step 1: find your ballot",
+      id: "messages",
       title: "This is Messages",
       text: ["It is useful for reading past messages, but it is not the final word on pairings.", "Sometimes Tabroom sends no message for a round, and judges who wait for one miss their ballot.", "Click your email instead."],
       target: "#tabroom_email",
     },
     home: {
-      id: "home", count: "Step 2: start your round",
+      id: "home",
       title: "Press START ROUND",
       text: ["This is Current Ballots & Panels. Check it for every round, even if you got no message.", "START ROUND tells the coaches and tournament staff you are on your way."],
       target: ".current_ballots a.buttonwhite",
@@ -123,38 +120,61 @@
     return { key, steps, index, next };
   }
 
+  // Every step of the practice, from signing in to the confirmed ballot.
+  function checklist(key, steps) {
+    const opening = [{ title: "Find your ballot" }, { title: "Start your round" }];
+    const event = key ?? chosen;
+    if (steps) return [...opening, ...steps];
+    if (!event) return [...opening, { title: "Fill in and submit your ballot" }];
+    stateOf(event).guide ??= { ack: {}, view: null };
+    return [...opening, ...ballotSteps(event)];
+  }
+
   function update() {
     document.querySelectorAll(".guide-target").forEach((el) => el.classList.remove("guide-target"));
+    document.querySelectorAll(".guide-badge").forEach((el) => el.remove());
+    document.querySelectorAll(".guide-host").forEach((el) => el.classList.remove("guide-host"));
     document.body.classList.toggle("guide-on", open);
-    // On ballot screens the guide takes the sidebar's column; the home screen keeps its menu.
+    document.body.classList.toggle("guide-closed", !open);
+    // The ballot's own sidebar makes way while the guide is open.
     document.body.classList.toggle("guide-side", open && Boolean(current()));
     if (!open) {
-      panel.removeAttribute("style");
       panel.innerHTML = '<button type="button" class="guide-show" data-guide="show">Show guide</button>';
       return;
     }
     const { key, steps, index, step: override } = pick();
     const step = override ?? steps[index];
-    const count = key ? `Step ${index + 1} of ${steps.length}` : step.count;
+    const list = checklist(key, key ? steps : null);
+    const now = key ? index + 2 : location.hash === "#home" ? 1 : 0;
+    const buttons = `
+      ${key && index > 0 && !override && step.id !== "done" && step.id !== "confirm" ? '<button type="button" data-guide="back">Back</button>' : ""}
+      ${!override && key && (step.info || step.done) && step.id !== "done" ? '<button type="button" class="primary" data-guide="next">Next</button>' : ""}
+      ${step.again ? '<button type="button" class="primary" data-guide="again">Practice again</button>' : ""}`;
+    const scrolled = panel.scrollTop;
     panel.innerHTML = `
-      <div class="guide-card" aria-live="polite">
-        <div class="guide-top"><span>${count}</span><button type="button" data-guide="hide">Hide guide</button></div>
-        <h2>${step.title}</h2>
-        ${step.text.map((line) => `<p>${line}</p>`).join("")}
-        <div class="guide-buttons">
-          ${key && index > 0 && !override && step.id !== "done" && step.id !== "confirm" ? '<button type="button" data-guide="back">Back</button>' : ""}
-          ${!override && key && (step.info || step.done) && step.id !== "done" ? '<button type="button" class="primary" data-guide="next">Next</button>' : ""}
-          ${step.again ? '<button type="button" class="primary" data-guide="again">Practice again</button>' : ""}
-        </div>
-      </div>`;
+      <div class="guide-top"><h2>Practice guide</h2><button type="button" data-guide="hide">Hide guide</button></div>
+      <p class="guide-note">This is only for practice. You will not see it at a tournament.</p>
+      <ol class="guide-steps">${list.map((item, i) => {
+        const state = i < now ? "done" : i === now ? "now" : "todo";
+        return `<li class="${state}"${state === "now" ? ' aria-current="step"' : ""}>
+          <span class="guide-num">${state === "done" ? "&#10003;" : i + 1}</span>
+          <div><h3>${state === "now" ? step.title : item.title}</h3>
+          ${state === "now" ? `<div aria-live="polite">${step.text.map((line) => `<p>${line}</p>`).join("")}</div><div class="guide-buttons">${buttons}</div>` : ""}</div></li>`;
+      }).join("")}</ol>`;
+    panel.scrollTop = scrolled;
+
     const targets = step.target ? document.querySelectorAll(step.target) : [];
     targets.forEach((el) => el.classList.add("guide-target"));
-    // Stay level with the next box still to be filled, so the guide moves down the ballot with the judge.
-    anchor = [...targets].find((el) => el.value === "") ?? targets[0] ?? null;
-    place();
-    const id = `${key}:${step.id}`;
+    // The number goes on the next box still to be filled, so it moves down the ballot with the judge.
+    const anchor = [...targets].find((el) => el.value === "") ?? targets[0];
+    if (anchor) badge(anchor, now + 1);
+
+    const id = `${key}:${location.hash}:${step.id}`;
     if (id !== shown) {
       shown = id;
+      const item = panel.querySelector("li.now");
+      // Keep the current step in view inside the sidebar, without scrolling the page.
+      if (item) panel.scrollTop = item.offsetTop + item.offsetHeight <= panel.clientHeight ? 0 : item.offsetTop - 120;
       if (anchor) {
         const box = anchor.getBoundingClientRect();
         if (box.top < 0 || box.bottom > window.innerHeight * 0.65) anchor.scrollIntoView({ block: "center", behavior: "smooth" });
@@ -162,29 +182,18 @@
     }
   }
 
-  // Distance of an element from the top or left of the page wrapper, in layout pixels.
-  function offset(el, side) {
-    let total = 0;
-    for (let node = el; node && node !== wrapper; node = node.offsetParent) total += node[side];
-    return total;
-  }
-
-  function place() {
-    panel.removeAttribute("style");
-    if (!open || !wide.matches) return; // narrow screens dock along the bottom
-    const content = document.getElementById("content");
-    const inContent = anchor && content.contains(anchor);
-    const card = location.hash === "#home" ? anchor?.closest(".bluebordertop") : null;
-    const target = card ?? (inContent ? anchor : null);
-    // With nothing to sit beside, go under whatever the sidebar already holds.
-    const side = content.querySelector(":scope > .menu .sidenote:last-child");
-    const free = side?.offsetHeight ? offset(side, "offsetTop") + side.offsetHeight + 12 : content.offsetTop + 12;
-    let top = target ? offset(target, "offsetTop") - (card ? 0 : 24) : free;
-    const lowest = content.offsetTop + content.offsetHeight - panel.offsetHeight - 8;
-    top = Math.max(content.offsetTop + 8, Math.min(top, lowest));
-    panel.style.top = `${top}px`;
-    if (card) panel.style.left = `${offset(card, "offsetLeft") + card.offsetWidth + 22}px`;
-    else panel.style.right = "10px";
+  // A numbered marker on the page that matches the step in the sidebar.
+  function badge(anchor, number) {
+    const box = anchor.matches("input, select, textarea");
+    const host = box ? anchor.parentElement : anchor;
+    host.classList.add("guide-host");
+    const mark = document.createElement("span");
+    mark.className = "guide-badge";
+    mark.setAttribute("aria-hidden", "true");
+    mark.textContent = number;
+    host.appendChild(mark);
+    mark.style.left = `${(box ? anchor.offsetLeft : 0) - 16}px`;
+    mark.style.top = `${(box ? anchor.offsetTop : 0) - 16}px`;
   }
 
   panel.addEventListener("click", (evt) => {
@@ -227,7 +236,6 @@
     update();
   });
   document.addEventListener("ballot:render", update);
-  window.addEventListener("resize", place);
-  document.fonts.ready.then(place);
+  document.fonts.ready.then(update);
   update();
 })();

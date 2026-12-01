@@ -28,8 +28,8 @@ Made by Interlake Speech & Debate, November 2026.
 | `index.html` | `web/autohandler`, `web/lib/menu/menubar_index.mas` | Static page. Interlake header in place of the Tabroom logo. Unused menu items do nothing. |
 | `tabroom.css`, `reset.css` | `web/lib/css/` | Image paths made relative; references to images not included here removed. |
 | `fonts/` | `web/lib/css/fonts/` | Unchanged. Open Sans (Apache 2.0), PT Sans Narrow, Signika, Raleway and Inconsolata (SIL OFL), under their own licenses. |
-| `interlake.css` | new | Header, footer and layout additions. Screens wider than 700px are drawn at 85% size. |
-| `guide.js` | new | Side guide that highlights each part of the ballot, sits beside it and explains it. While it is open, the ballot sidebar is hidden. |
+| `interlake.css` | new | Header, footer and layout additions. Windows narrower than 1000px show a note asking for a laptop. On screens wider than 700px the ballot is drawn at 85% size. |
+| `guide.js` | new | Sidebar guide that lists the steps, explains the current one and numbers the matching part of the page. While it is open, the ballot sidebar is hidden. |
 | `front()` and `messages()` in `app.js` | new, loosely modeled on `web/index/index.mhtml` and `web/inbox/` | Made-up front page (laid out like Tabroom's upcoming tournaments list) and message list, so judges can practice finding Current Ballots & Panels. The envelope follows `web/funclib/inbox.mas`. |
 | `images/bg-repeat.png`, `images/lens-flair.png` | `web/lib/images/` | Unchanged. |
 | `images/icon-white.png`, `images/favicon.png` | not from Tabroom | Interlake Speech & Debate marks. The license above does not grant rights to use them as a trademark. |
