@@ -31,6 +31,7 @@ Made by Interlake Speech & Debate, November 2026.
 | `interlake.css` | new | Header, footer and layout additions. Windows narrower than 1000px show a note asking for a laptop. On screens wider than 700px the ballot is drawn at 85% size. |
 | `guide.js` | new | Sidebar guide that lists the steps, explains the current one and numbers the matching part of the page. While it is open, the ballot sidebar is hidden. |
 | `front()` and `messages()` in `app.js` | new, loosely modeled on `web/index/index.mhtml` and `web/inbox/` | Made-up front page (laid out like Tabroom's upcoming tournaments list) and message list, so judges can practice finding Current Ballots & Panels. The envelope follows `web/funclib/inbox.mas`. |
+| `topics()` in `app.js` | `web/user/judge/ballot.mhtml` (ballot topics block) | Made-up Extemp questions under the speech ballot. |
 | `images/bg-repeat.png`, `images/lens-flair.png` | `web/lib/images/` | Unchanged. |
 | `images/icon-white.png`, `images/favicon.png` | not from Tabroom | Interlake Speech & Debate marks. The license above does not grant rights to use them as a trademark. |
 

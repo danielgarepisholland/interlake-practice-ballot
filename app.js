@@ -274,6 +274,23 @@ function messages() {
 
 /* ---------- speech and debate ballots ---------- */
 
+// Made-up Extemp questions, shown under the ballot as Tabroom shows round topics.
+const TOPICS = [
+  "Can city transit systems win back riders?",
+  "How should schools respond to artificial intelligence?",
+  "Will remote work reshape downtowns?",
+  "Is the world ready for the next pandemic?",
+  "How can rural areas attract more doctors?",
+  "Should voting be required by law?",
+];
+
+function topics(e) {
+  return `<div class="nospace padvertmuchless padleft padright martopmore padtopmore bluebordertop topics">
+    <h6>Topics for ${e.abbr} Round 1:</h6>
+    ${e.entries.map(([code, name], i) => `<p><b>${code} ${name}</b><br>${[0, 1, 2].map((n) => `${n + 1}. ${TOPICS[(i + n * 2) % TOPICS.length]}`).join("<br>")}</p>`).join("")}
+  </div>`;
+}
+
 function pointsRules(e) {
   const rules = [e.step === 1 ? "Whole points only." : "", "No ties.", e.type === "speech" ? "Ranks and points must agree." : "", e.step !== 1 ? `Steps of ${e.step}.` : ""];
   return `<div class="padvert centeralign ltbordertop points-rules"><div class="full nospace italic semibold centeralign">
@@ -470,7 +487,7 @@ function ballot(key) {
   let body;
   if (e.type === "speech") {
     body = `${pointsRules(e)}${errorBox(s.errors)}<form novalidate data-ballot="${key}">${speechTable(key)}
-      <div class="liblrow rightalign padvert"><span class="half centeralign nospace"><input type="submit" value="Submit Ballot"></span></div>${feedback(key)}</form>`;
+      <div class="liblrow rightalign padvert"><span class="half centeralign nospace"><input type="submit" value="Submit Ballot"></span></div>${feedback(key)}</form>${topics(e)}`;
   } else if (e.type === "debate") {
     body = `${pointsRules(e)}${errorBox(s.errors)}<form novalidate data-ballot="${key}">${debateTable(key)}${winnerRow(e, s.values)}${lowPointBox(key)}
       <div class="liblrow rightalign padvert"><span class="half centeralign nospace"><input type="submit" value="Submit Ballot"></span></div>${feedback(key)}</form>`;

@@ -56,6 +56,7 @@
     if (e.type === "speech") {
       const all = e.entries.map((_, i) => i);
       steps.push(
+        info("topics", "Find the topics", ["Topics are at the very bottom of the ballot. Scroll down to find them.", "Sometimes they are only on paper, so ask at the help desk. Extemp speakers arrive about 30 minutes into the round and already know their topic."], ".topics"),
         info("rules", "Read the points rules", ["Every tournament sets its own point range. It is printed here, so follow it."], ".points-rules"),
         task("ranks", "Rank the speakers", [`Give each speaker a rank from 1 to ${e.entries.length}. 1 is the best.`, "No two speakers can share a rank."], 'input[data-key^="rank"]',
           filled(v, all.map((i) => [`rank${i}`]), 1, e.entries.length) && new Set(all.map((i) => v[`rank${i}`])).size === all.length),
@@ -177,7 +178,9 @@
       if (item) panel.scrollTop = item.offsetTop + item.offsetHeight <= panel.clientHeight ? 0 : item.offsetTop - 120;
       if (anchor) {
         const box = anchor.getBoundingClientRect();
-        if (box.top < 0 || box.bottom > window.innerHeight * 0.65) anchor.scrollIntoView({ block: "center", behavior: "smooth" });
+        // A tall block such as the topics list is brought to the top; anything smaller is centred.
+        const tall = box.height > window.innerHeight * 0.5;
+        if (box.top < 0 || box.bottom > window.innerHeight * 0.65) anchor.scrollIntoView({ block: tall ? "start" : "center" });
       }
     }
   }
