@@ -22,8 +22,8 @@
   const arrival = {
     front: {
       id: "email",
-      title: "Click your email",
-      text: ["Your email in the top right opens Current Ballots & Panels, where every ballot appears.", "Do not go by the envelope. Messages can miss a pairing."],
+      title: "Click your email address",
+      text: ["Your email in the top right opens Current Ballots & Panels, where every ballot appears.", "Do not click the envelope. It only shows messages, and they can miss a pairing."],
       target: "#tabroom_email",
     },
     messages: {
@@ -35,7 +35,7 @@
     home: {
       id: "home",
       title: "Press START ROUND",
-      text: ["This is Current Ballots & Panels. Check it for every round, even if you got no message.", "START ROUND tells the coaches and tournament staff you are on your way.", "Check the names first. If an Interlake student is listed, do not start. Tell your coach."],
+      text: ["This is Current Ballots & Panels. Check it for every round, even if you got no message.", "This picks up your ballot and tells staff you are coming. Press it before you walk to the room, or you may be replaced and fined.", "Check the names first. If an Interlake student is listed, do not start. Tell your coach."],
       target: ".current_ballots a.buttonwhite",
     },
   };
@@ -62,7 +62,7 @@
         info("rules", "Read the points rules", ["Every tournament sets its own point range. It is printed here, so follow it."], ".points-rules"),
         task("ranks", "Rank the speakers", [`Give each speaker a rank from 1 to ${e.entries.length}. 1 is the best.`, "No two speakers can share a rank."], 'input[data-key^="rank"]',
           filled(v, all.map((i) => [`rank${i}`]), 1, e.entries.length) && new Set(all.map((i) => v[`rank${i}`])).size === all.length),
-        task("points", "Give points", [`Points go from ${e.min} to ${e.max} here. Your 1st place gets the most, then step down one or two points for each rank.`, "Try not to go below 80. No ties."], 'input[data-key^="points"]',
+        task("points", "Give points", [`Points go from ${e.min} to ${e.max} here. Give your 1st place 20 or 19, then step down one point for each rank.`, "Stay between 15 and 20. No ties."], 'input[data-key^="points"]',
           filled(v, all.map((i) => [`points${i}`]), e.min, e.max)),
       );
     } else if (e.type === "debate") {
@@ -73,7 +73,7 @@
       const keys = e.teams.flatMap((t, i) => t.speakers.map((_, j) => [`p${i}_${j}`]));
       steps.push(
         info("rules", "Read the points rules", ["Every tournament sets its own point range and steps. They are printed here, so follow them."], ".points-rules"),
-        task("points", "Give speaker points", ["Score each speaker. 28 is average, 29 is good and 30 is exceptional.", "Usually give no lower than 27. Go below 26 only if a team struggled to finish its speeches or was rude. No two speakers get the same score."], "input.totals",
+        task("points", "Give speaker points", ["Score each speaker. 28 is average, 29 is good and 30 is exceptional.", "Give 26 to 30. Go below 26 only if a team struggled to finish its speeches or was rude. No two speakers get the same score."], "input.totals",
           filled(v, keys, e.min, e.max)),
         task("winner", "Choose the winner", ["Pick the team that convinced you, then check that the side matches. There are no ties."], ".winner-row",
           Boolean(v.winner && v.winnerSide !== undefined && v[`side${v.winner}`] === v.winnerSide)),
@@ -87,7 +87,7 @@
       steps.push(
         task("speakers", "Choose each speaker", ["For every row, choose who gave that speech. The score boxes unlock once you do.", "Only a team's first or second speaker can give the reply."], 'select[data-key$="_speaker"]',
           speeches.every(([t, p]) => v[`${t}_${p}_speaker`])),
-        task("scores", "Score each speech", ["Style and Content go from 24 to 32, Strategy from 12 to 16. Reply speeches use half those numbers.", "A main speech totals about 70 on average. The totals add up for you."], "table.worlds input",
+        task("scores", "Score each speech", ["Style and Content go from 24 to 32, Strategy from 12 to 16. Reply speeches use half those numbers.", "A main speech usually totals 65 to 75, with 70 average. The totals add up for you."], "table.worlds input",
           filled(v, keys)),
         task("winner", "Choose the winner", ["The winning team must have the higher total. Pick it, then mark its side."], ".winner-row",
           Boolean(v.winner && v.winnerSide === v.winner)),

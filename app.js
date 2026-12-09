@@ -33,7 +33,7 @@ const debate = (settings) => ({
 
 const EVENTS = {
   speech: {
-    type: "speech", name: "Speech", abbr: "Speech", room: "12", min: 75, max: 100, step: 1, minutes: 10,
+    type: "speech", name: "Speech", abbr: "Speech", room: "12", min: 0, max: 20, step: 1, minutes: 10,
     entries: [
       ["2661", "Avery Stone"], ["2940", "Blair Okafor"], ["2858", "Cameron Diaz-Reyes"],
       ["2720", "Dakota Lin"], ["2395", "Emerson Shah"], ["2603", "Finley Moreau"],
